@@ -1,0 +1,385 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0d2a4c;
+  --ink-950: #051224;
+  --brand: #0b4da3;
+  --brand-bright: #1f6feb;
+  --surface: #ffffff;
+  --surface-subtle: #f7fafe;
+  --surface-tint: #e8f1fc;
+  --header-height: 4.75rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--ink);
+  line-height: 1.6;
+  text-align: start;
+  overflow-x: clip;
+}
+
+/* High-contrast keyboard focus ring */
+:where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2.5px solid #1f6feb;
+  outline-offset: 3px;
+}
+
+/* Architectural subtle grid patterns */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(13, 42, 76, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 42, 76, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Site Header & Native Popover Navigation (Modern Web Guidance)
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.header-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.site-header .menu-button {
+  anchor-name: --menu-button;
+}
+
+.site-header .site-menu {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.75rem;
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(86dvw, 22rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 6rem);
+  margin-block-start: 0.5rem;
+  overflow: auto;
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.site-header .site-menu:is(:popover-open, .\:popover-open) {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header.is-wide .menu-button {
+  display: none;
+}
+
+.site-header.is-wide .site-menu {
+  position: static;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  translate: none;
+}
+
+.site-header.is-wide .site-menu::backdrop {
+  display: none;
+}
+
+.site-header.is-measuring * {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header:not(.is-wide) .site-menu {
+    opacity: 0;
+    translate: 0 -8px;
+    transition:
+      opacity 0.2s ease-out,
+      translate 0.2s ease-out,
+      display 0.2s ease-out,
+      overlay 0.2s ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  .site-header:not(.is-wide) .site-menu:is(:popover-open, .\:popover-open) {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .site-header:not(.is-wide) .site-menu:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+}
+
+/* Scrollspy native CSS scroll-target-group + aria-current fallback */
+.site-nav-links {
+  scroll-target-group: auto;
+}
+
+.site-nav-link:target-current,
+.site-nav-link[aria-current="true"] {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.site-header.is-scrolled .site-nav-link:target-current,
+.site-header.is-scrolled .site-nav-link[aria-current="true"] {
+  color: #0b4da3;
+  background-color: rgba(11, 77, 163, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   Native <dialog> Entry/Exit + Backdrop Transitions
+   -------------------------------------------------------------------------- */
+dialog.consultation-dialog {
+  margin: auto;
+  max-inline-size: min(92dvw, 40rem);
+  inline-size: 100%;
+  max-block-size: min(90dvh, 48rem);
+  border: 1px solid rgba(13, 42, 76, 0.12);
+  border-radius: 1.5rem;
+  padding: 0;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 32px 80px -16px rgba(5, 18, 36, 0.45);
+  overscroll-behavior: contain;
+}
+
+dialog.consultation-dialog::backdrop {
+  background: rgba(5, 18, 36, 0.65);
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.consultation-dialog {
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.98;
+    transition:
+      opacity 0.25s ease-out,
+      translate 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      scale 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      display 0.25s ease-out,
+      overlay 0.25s ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog.consultation-dialog[open] {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+
+  @starting-style {
+    dialog.consultation-dialog[open] {
+      opacity: 0;
+      translate: 0 16px;
+      scale: 0.98;
+    }
+  }
+}
+
+/* Non-intrusive form validation styling */
+.field-control:user-invalid {
+  border-color: #c62828;
+}
+
+/* --------------------------------------------------------------------------
+   Kinetic Keyframe Animations & Transitions (Compositor-Friendly)
+   -------------------------------------------------------------------------- */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dash-flow {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-float-slow {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: float-slow 6s ease-in-out infinite;
+  }
+}
+
+.animate-orbit-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: orbit-spin 28s linear infinite;
+  }
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 8 8;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: dash-flow 2.4s linear infinite;
+  }
+}
+
+.animate-panel-enter {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: panel-enter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: marquee-scroll 30s linear infinite;
+  }
+}
+
+.marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll-Driven Reveal & Subtle Parallax (Progressive Enhancement)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes reveal-up {
+      from {
+        opacity: 0.01;
+        translate: 0 24px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    @keyframes subtle-parallax {
+      from {
+        transform: translateY(20px);
+      }
+      to {
+        transform: translateY(-20px);
+      }
+    }
+
+    .scroll-reveal {
+      animation: reveal-up auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+
+    .scroll-parallax {
+      animation: subtle-parallax linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+.reveal-fallback {
+  opacity: 0;
+  translate: 0 20px;
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-fallback.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-fallback {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .site-nav-link:target-current,
+  .site-nav-link[aria-current="true"] {
+    outline: 2px solid Highlight;
+  }
+}
