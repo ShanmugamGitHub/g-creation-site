@@ -1,202 +1,441 @@
 "use client";
 
-import { useState } from "react";
-import { framework } from "@/data/content";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Reveal } from "@/components/ui/Reveal";
-import { FrameworkStageArtwork } from "@/components/ui/ServiceArtwork";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { framework, type FrameworkStep } from "@/data/content";
+import { prefersReducedMotion } from "@/lib/motion";
 import { cx } from "@/lib/utils";
-import { useConsultation } from "@/components/layout/ConsultationProvider";
+import { ConsultationTriggerButton } from "@/components/ui/ConsultationTriggerButton";
+import { Container, EditorialGrid } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import {
+  ApproachVisual,
+  type ApproachPhaseId,
+} from "@/components/visual/ApproachVisual";
+
+type PhaseGroup = {
+  id: ApproachPhaseId;
+  numeral: string;
+  label: string;
+  stepKeys: FrameworkStep["key"][];
+  firstStepIndex: number;
+};
+
+const PHASE_GROUPS: PhaseGroup[] = [
+  {
+    id: "understand",
+    numeral: "I",
+    label: "Understand",
+    stepKeys: ["discover", "strategize"],
+    firstStepIndex: 0,
+  },
+  {
+    id: "create",
+    numeral: "II",
+    label: "Create",
+    stepKeys: ["create", "launch"],
+    firstStepIndex: 2,
+  },
+  {
+    id: "grow",
+    numeral: "III",
+    label: "Grow",
+    stepKeys: ["optimize"],
+    firstStepIndex: 4,
+  },
+];
+
+function getPhaseForStepKey(key: FrameworkStep["key"]): PhaseGroup {
+  return (
+    PHASE_GROUPS.find((phase) => phase.stepKeys.includes(key)) ??
+    PHASE_GROUPS[0]
+  );
+}
+
+function formatIndex(index: number) {
+  return String(index + 1).padStart(2, "0");
+}
 
 export function GrowthFramework() {
-  // Default spotlight to Launch (brochure emphasis)
-  const [activeIndex, setActiveIndex] = useState<number>(3);
-  const { openConsultation } = useConsultation();
+  const headingId = useId();
+  const [activeIndex, setActiveIndex] = useState<number>(0);
 
-  const activeStep = framework[activeIndex] ?? framework[3];
+  const sectionRef = useRef<HTMLElement>(null);
+  const stageRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const activeIndexRef = useRef<number>(0);
+  const isSectionIntersectingRef = useRef<boolean>(false);
+  const programmaticTargetRef = useRef<number | null>(null);
+  const programmaticTimerRef = useRef<number | null>(null);
+  const rafScrollRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
+
+  const activeStep = framework[activeIndex] ?? framework[0];
+  const activePhase = getPhaseForStepKey(activeStep.key);
+
+  const clearProgrammaticGuard = useCallback(() => {
+    programmaticTargetRef.current = null;
+    if (programmaticTimerRef.current !== null) {
+      window.clearTimeout(programmaticTimerRef.current);
+      programmaticTimerRef.current = null;
+    }
+  }, []);
+
+  const clearAllTimers = useCallback(() => {
+    clearProgrammaticGuard();
+    if (rafScrollRef.current !== null) {
+      window.cancelAnimationFrame(rafScrollRef.current);
+      rafScrollRef.current = null;
+    }
+  }, [clearProgrammaticGuard]);
+
+  useEffect(() => clearAllTimers, [clearAllTimers]);
+
+  const syncActiveStageFromScroll = useCallback(() => {
+    if (programmaticTargetRef.current !== null) return;
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const sectionRect = section.getBoundingClientRect();
+    const vh = window.innerHeight || 900;
+    const endTop = vh - sectionRect.height;
+    const startTop = Math.max(96, endTop + 120);
+
+    let nextIndex = 0;
+    if (sectionRect.top >= startTop) {
+      nextIndex = 0;
+    } else if (sectionRect.bottom <= vh + 4) {
+      nextIndex = framework.length - 1;
+    } else {
+      const totalTravel = Math.max(120, startTop - endTop);
+      const traveled = startTop - sectionRect.top;
+      const progress = Math.max(0, Math.min(1, traveled / totalTravel));
+      nextIndex = Math.min(
+        framework.length - 1,
+        Math.floor(progress * framework.length)
+      );
+    }
+
+    if (nextIndex !== activeIndexRef.current) {
+      activeIndexRef.current = nextIndex;
+      setActiveIndex(nextIndex);
+    }
+  }, []);
+
+  // Scroll-tracking via IntersectionObserver + bounded scroll listener while #approach is in view
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const handleScroll = () => {
+      if (!isSectionIntersectingRef.current) return;
+      if (programmaticTargetRef.current !== null) return;
+
+      if (rafScrollRef.current !== null) {
+        window.cancelAnimationFrame(rafScrollRef.current);
+      }
+      rafScrollRef.current = window.requestAnimationFrame(() => {
+        rafScrollRef.current = null;
+        syncActiveStageFromScroll();
+      });
+    };
+
+    const handleScrollEnd = () => {
+      if (programmaticTargetRef.current !== null) {
+        clearProgrammaticGuard();
+      }
+    };
+
+    const handleUserInterrupt = () => {
+      if (programmaticTargetRef.current !== null) {
+        clearProgrammaticGuard();
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.target === section) {
+            isSectionIntersectingRef.current = entry.isIntersecting;
+          }
+        }
+        if (isSectionIntersectingRef.current) {
+          syncActiveStageFromScroll();
+        }
+      },
+      {
+        rootMargin: "-96px 0px -10% 0px",
+        threshold: [0, 0.25, 0.5, 0.75, 1],
+      }
+    );
+
+    observer.observe(section);
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("scrollend", handleScrollEnd, { passive: true });
+    window.addEventListener("wheel", handleUserInterrupt, { passive: true });
+    window.addEventListener("touchstart", handleUserInterrupt, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("scrollend", handleScrollEnd);
+      window.removeEventListener("wheel", handleUserInterrupt);
+      window.removeEventListener("touchstart", handleUserInterrupt);
+    };
+  }, [clearProgrammaticGuard, syncActiveStageFromScroll]);
+
+  const selectAndScrollToStage = useCallback(
+    (targetIndex: number) => {
+      const clamped = Math.max(0, Math.min(framework.length - 1, targetIndex));
+      const reduced = prefersReducedMotion();
+
+      activeIndexRef.current = clamped;
+      setActiveIndex(clamped);
+
+      programmaticTargetRef.current = clamped;
+      if (programmaticTimerRef.current !== null) {
+        window.clearTimeout(programmaticTimerRef.current);
+      }
+      programmaticTimerRef.current = window.setTimeout(
+        () => {
+          programmaticTargetRef.current = null;
+          programmaticTimerRef.current = null;
+        },
+        reduced ? 120 : 900
+      );
+
+      stageRefs.current[clamped]?.scrollIntoView({
+        behavior: reduced ? "auto" : "smooth",
+        block: "center",
+      });
+    },
+    []
+  );
 
   return (
     <section
-      id="framework"
+      ref={sectionRef}
+      id="approach"
       tabIndex={-1}
-      className="relative mx-auto max-w-6xl px-6 py-20 md:py-28"
+      data-surface="dark"
+      aria-labelledby={headingId}
+      className="relative bg-ink py-20 text-white lg:py-28"
     >
-      <Reveal>
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <Eyebrow>Our Growth Framework</Eyebrow>
-            <h2
-              className="mt-4 max-w-xl font-display font-medium tracking-tight text-ink [text-wrap:balance]"
-              style={{ fontSize: "clamp(1.85rem, 1.2rem + 2vw, 2.75rem)" }}
-            >
-              Five steps, run on a loop.
-            </h2>
-          </div>
-          <p className="max-w-md text-[15px] leading-relaxed text-slate [text-wrap:pretty]">
-            A continuous key-tooth cycle where every launch feeds insight back
-            into discovery and strategy.
-          </p>
-        </div>
+      <Container>
+        <SectionHeading
+          as="h2"
+          align="split"
+          tone="dark"
+          titleId={headingId}
+          eyebrow="Our Growth Framework"
+          title="Five steps, run on a loop."
+          description="A continuous key-tooth cycle where every launch feeds insight back into discovery and strategy."
+          titleClassName="max-w-[18ch]"
+          descriptionClassName="lg:max-w-[42ch]"
+        />
 
-        {/* Kinetic Key-Loop Track (Non-card interactive horizontal stepper) */}
-        <div className="mt-14">
-          <div className="relative">
-            {/* Animated SVG horizontal key shaft connecting stages on desktop */}
-            <svg
-              viewBox="0 0 1000 24"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute left-0 right-0 top-6 hidden h-6 w-full md:block"
-              aria-hidden="true"
-            >
-              <line
-                x1="80"
-                y1="12"
-                x2="920"
-                y2="12"
-                stroke="rgba(13,42,76,0.12)"
-                strokeWidth="2"
+        <EditorialGrid className="mt-12 items-start gap-y-10 lg:mt-16 lg:gap-y-0">
+          {/* Desktop (>= 1024px) sticky left schematic & phase jump module (<= 540px at 1024x768) */}
+          <div className="hidden lg:sticky lg:top-28 lg:col-span-5 lg:block">
+            <div data-testid="approach-sticky-module">
+              <ApproachVisual
+                activeIndex={activeIndex}
+                activePhase={activePhase.id}
               />
-              <line
-                x1="80"
-                y1="12"
-                x2="920"
-                y2="12"
-                stroke="#1F6FEB"
-                strokeWidth="2"
-                className="animate-dash-flow"
-              />
-            </svg>
 
-            <div
-              role="tablist"
-              aria-label="Growth framework stages"
-              className="relative grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5"
-            >
-              {framework.map((step, i) => {
-                const isActive = i === activeIndex;
-                return (
-                  <button
-                    key={step.key}
-                    type="button"
-                    role="tab"
-                    id={`framework-tab-${step.key}`}
-                    aria-selected={isActive}
-                    onClick={() => setActiveIndex(i)}
-                    className={cx(
-                      "group relative flex flex-col items-center rounded-2xl px-3 py-3 text-center transition-all duration-200",
-                      isActive ? "text-ink" : "text-slate hover:text-ink"
-                    )}
-                  >
-                    {/* Key node dot */}
-                    <span
+              <div
+                role="group"
+                aria-label="Jump to framework phase"
+                className="mt-4 grid grid-cols-3 gap-2"
+              >
+                {PHASE_GROUPS.map((phase) => {
+                  const isPhaseActive = phase.id === activePhase.id;
+                  return (
+                    <button
+                      key={phase.id}
+                      type="button"
+                      aria-pressed={isPhaseActive}
+                      onClick={() => selectAndScrollToStage(phase.firstStepIndex)}
                       className={cx(
-                        "relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 transition-all duration-300",
-                        isActive
-                          ? "scale-110 border-brand bg-brand text-white shadow-glow"
-                          : "border-ink/15 bg-white text-ink group-hover:border-brand/50"
+                        "inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-control border px-2.5 py-2 font-mono text-xs font-medium uppercase tracking-eyebrow transition-colors duration-200 motion-reduce:transition-none",
+                        isPhaseActive
+                          ? "border-electric-light bg-electric text-white"
+                          : "border-silver/45 bg-ink-elevated/80 text-muted-dark hover:border-silver/75 hover:bg-ink-elevated hover:text-white"
                       )}
                     >
-                      <span className="font-mono text-xs font-semibold">
-                        {step.title.slice(0, 2).toUpperCase()}
-                      </span>
-                    </span>
+                      {phase.label}
+                    </button>
+                  );
+                })}
+              </div>
 
-                    <span
-                      className={cx(
-                        "mt-3 font-display text-lg font-medium transition-colors",
-                        isActive ? "text-brand" : "text-ink"
-                      )}
-                    >
-                      {step.title}
-                    </span>
-
-                    <span
-                      aria-hidden="true"
-                      className={cx(
-                        "mt-1.5 h-[3px] rounded-full transition-all duration-300",
-                        isActive ? "w-10 bg-brand" : "w-0 bg-transparent"
-                      )}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Editorial Stage Spotlight (no nested cards) */}
-          <div
-            key={activeStep.key}
-            role="tabpanel"
-            tabIndex={0}
-            aria-labelledby={`framework-tab-${activeStep.key}`}
-            className="animate-panel-enter mt-8 grid items-center gap-8 border-y border-ink/10 py-10 lg:grid-cols-12"
-          >
-            <div className="flex items-center justify-center rounded-3xl bg-surface-tint/60 p-8 lg:col-span-4">
-              <FrameworkStageArtwork stageKey={activeStep.key} />
-            </div>
-
-            <div className="lg:col-span-8 lg:pl-6">
-              <p className="font-mono text-xs uppercase tracking-widest2 text-brand">
-                {activeStep.focusArea}
-              </p>
-              <h3 className="mt-2 font-display text-2xl font-medium text-ink sm:text-3xl">
-                {activeStep.title} —{" "}
-                <span className="text-slate">{activeStep.description}</span>
-              </h3>
-
-              <ul className="mt-6 flex flex-wrap gap-3">
-                {activeStep.deliverables.map((item) => (
-                  <li
-                    key={item}
-                    className="inline-flex items-center gap-2 rounded-full border border-ink/12 bg-white px-4 py-1.5 text-sm font-medium text-ink"
-                  >
-                    <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveIndex(
-                        activeIndex === 0 ? framework.length - 1 : activeIndex - 1
-                      )
-                    }
-                    aria-label="Previous stage"
-                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-ink/15 px-4 text-xs font-semibold text-ink transition-colors hover:bg-surface-tint"
-                  >
-                    ← Prev
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveIndex(
-                        activeIndex === framework.length - 1 ? 0 : activeIndex + 1
-                      )
-                    }
-                    aria-label="Next stage"
-                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-ink/15 px-4 text-xs font-semibold text-ink transition-colors hover:bg-surface-tint"
-                  >
-                    Next →
-                  </button>
+              <div className="mt-4 border-t border-silver/15 pt-4">
+                <p className="font-mono text-xs font-medium uppercase tracking-eyebrow text-electric-light">
+                  Phase {activePhase.numeral} · {activePhase.label} —{" "}
+                  {formatIndex(activeIndex)} / {formatIndex(framework.length - 1)}
+                </p>
+                <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="font-display text-lg font-medium leading-snug text-white">
+                    {activeStep.title}
+                  </p>
+                  <p className="font-mono text-xs font-medium uppercase tracking-eyebrow text-muted-dark">
+                    {activeStep.focusArea}
+                  </p>
                 </div>
+                <p className="mt-1 text-sm leading-relaxed text-muted-dark">
+                  {activeStep.description}
+                </p>
+              </div>
 
-                <button
-                  type="button"
-                  onClick={() => openConsultation()}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-ink px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-brand"
+              <div className="mt-5">
+                <ConsultationTriggerButton
+                  variant="primary"
+                  surface="inverted"
+                  className="min-h-[44px]"
                 >
-                  <span>Build your growth roadmap</span>
+                  <span>Discuss Your Project</span>
                   <span aria-hidden="true">→</span>
-                </button>
+                </ConsultationTriggerButton>
               </div>
             </div>
           </div>
-        </div>
-      </Reveal>
+
+          {/* Shared single-DOM 5-stage semantic list (vertical spine < 1024px, editorial rows >= 1024px) */}
+          <div className="col-span-4 md:col-span-8 lg:col-span-7">
+            <ol className="relative space-y-8 border-l-2 border-silver/20 pl-6 lg:space-y-0 lg:divide-y lg:divide-silver/15 lg:border-y lg:border-l-0 lg:border-silver/15 lg:pl-0">
+              {framework.map((step, i) => {
+                const isActive = i === activeIndex;
+                const phase = getPhaseForStepKey(step.key);
+                const prevPhase =
+                  i > 0 ? getPhaseForStepKey(framework[i - 1].key) : null;
+                const isPhaseStart = i === 0 || prevPhase?.id !== phase.id;
+
+                return (
+                  <li
+                    key={step.key}
+                    ref={(el) => {
+                      stageRefs.current[i] = el;
+                    }}
+                    className="relative scroll-mt-28 lg:py-8 lg:pl-6"
+                  >
+                    {/* Mobile & Tablet (< 1024px) vertical timeline spine node */}
+                    <span
+                      aria-hidden="true"
+                      className={cx(
+                        "absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 transition-colors duration-200 motion-reduce:transition-none lg:hidden",
+                        isActive
+                          ? "border-electric-light bg-electric"
+                          : "border-silver/40 bg-ink"
+                      )}
+                    />
+
+                    {/* Desktop (>= 1024px) active left accent rule */}
+                    <span
+                      aria-hidden="true"
+                      className={cx(
+                        "absolute inset-y-6 start-0 hidden w-[3px] rounded-full transition-colors duration-300 motion-reduce:transition-none lg:block",
+                        isActive ? "bg-electric-light" : "bg-transparent"
+                      )}
+                    />
+
+                    {isPhaseStart && (
+                      <p className="mb-3 font-mono text-xs font-medium uppercase tracking-eyebrow text-electric-light">
+                        Phase {phase.numeral} — {phase.label}
+                      </p>
+                    )}
+
+                    <h3>
+                      <button
+                        type="button"
+                        aria-pressed={isActive}
+                        onClick={() => selectAndScrollToStage(i)}
+                        className="group flex min-h-[44px] w-full flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-1 text-left transition-colors duration-200 motion-reduce:transition-none"
+                      >
+                        <span className="inline-flex items-baseline gap-3.5">
+                          <span
+                            className={cx(
+                              "font-mono text-xs font-medium tabular-nums transition-colors duration-200 motion-reduce:transition-none",
+                              isActive ? "text-electric-light" : "text-muted-dark"
+                            )}
+                          >
+                            {formatIndex(i)}
+                          </span>
+                          <span
+                            className={cx(
+                              "font-display text-[clamp(1.375rem,1.15rem+0.85vw,1.875rem)] font-medium leading-[1.2] tracking-[-0.015em] transition-colors duration-200 motion-reduce:transition-none",
+                              isActive
+                                ? "text-white"
+                                : "text-white/80 group-hover:text-white"
+                            )}
+                          >
+                            {step.title}
+                          </span>
+                        </span>
+
+                        <span
+                          className={cx(
+                            "font-mono text-xs font-medium uppercase tracking-eyebrow transition-colors duration-200 motion-reduce:transition-none",
+                            isActive
+                              ? "text-electric-light"
+                              : "text-muted-dark group-hover:text-white/90"
+                          )}
+                        >
+                          {step.focusArea}
+                        </span>
+                      </button>
+                    </h3>
+
+                    <p
+                      className={cx(
+                        "mt-2 max-w-[58ch] text-base leading-[1.6] transition-colors duration-200 motion-reduce:transition-none",
+                        isActive ? "text-white/95" : "text-muted-dark"
+                      )}
+                    >
+                      {step.description}
+                    </p>
+
+                    <ul className="mt-4 flex flex-wrap gap-2.5">
+                      {step.deliverables.map((item) => (
+                        <li
+                          key={item}
+                          className={cx(
+                            "inline-flex items-center gap-2 rounded-control border px-3.5 py-1.5 text-sm font-medium transition-colors duration-200 motion-reduce:transition-none",
+                            isActive
+                              ? "border-electric-light/35 bg-ink-elevated text-white"
+                              : "border-silver/15 bg-ink-elevated/60 text-muted-dark"
+                          )}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={cx(
+                              "h-1.5 w-1.5 rounded-full transition-colors duration-200 motion-reduce:transition-none",
+                              isActive ? "bg-electric-light" : "bg-muted-dark/70"
+                            )}
+                          />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ol>
+
+            <div className="mt-10 lg:hidden">
+              <ConsultationTriggerButton
+                variant="primary"
+                surface="inverted"
+                className="min-h-[44px] w-full sm:w-auto"
+              >
+                <span>Discuss Your Project</span>
+                <span aria-hidden="true">→</span>
+              </ConsultationTriggerButton>
+            </div>
+          </div>
+        </EditorialGrid>
+      </Container>
     </section>
   );
 }

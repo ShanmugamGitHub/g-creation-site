@@ -9,44 +9,50 @@ const config: Config = {
     extend: {
       colors: {
         ink: {
-          DEFAULT: "#0D2A4C",
-          700: "#11315A",
-          900: "#081D37",
-          950: "#051224",
+          DEFAULT: "rgb(var(--color-ink-rgb) / <alpha-value>)",
+          elevated: "rgb(var(--color-ink-elevated-rgb) / <alpha-value>)",
+        },
+        ivory: {
+          DEFAULT: "rgb(var(--color-ivory-rgb) / <alpha-value>)",
+          paper: "rgb(var(--color-ivory-paper-rgb) / <alpha-value>)",
+          stone: "rgb(var(--color-ivory-stone-rgb) / <alpha-value>)",
         },
         brand: {
-          DEFAULT: "#0B4DA3",
-          400: "#4F95FF",
-          500: "#1F6FEB",
-          600: "#0A4593",
-          700: "#083B7E",
+          DEFAULT: "rgb(var(--color-brand-rgb) / <alpha-value>)",
+          hover: "rgb(var(--color-brand-hover-rgb) / <alpha-value>)",
         },
-        surface: {
-          DEFAULT: "#FFFFFF",
-          subtle: "#F7FAFE",
-          tint: "#E8F1FC",
+        electric: {
+          DEFAULT: "rgb(var(--color-electric-rgb) / <alpha-value>)",
+          light: "rgb(var(--color-electric-light-rgb) / <alpha-value>)",
         },
-        slate: {
-          DEFAULT: "#425266",
-          light: "#64748B",
+        graphite: "rgb(var(--color-graphite-rgb) / <alpha-value>)",
+        muted: {
+          DEFAULT: "rgb(var(--color-muted-rgb) / <alpha-value>)",
+          dark: "rgb(var(--color-muted-dark-rgb) / <alpha-value>)",
         },
+        silver: "rgb(var(--color-silver-rgb) / <alpha-value>)",
+        "border-strong": "rgb(var(--color-border-strong-rgb) / <alpha-value>)",
+        error: "rgb(var(--color-error-rgb) / <alpha-value>)",
       },
       fontFamily: {
-        display: ["var(--font-fraunces)", "Georgia", "serif"],
-        sans: ["var(--font-manrope)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       maxWidth: {
-        prose: "68ch",
+        container: "82.5rem",
+        prose: "64ch",
+      },
+      borderRadius: {
+        control: "0.75rem",
+        media: "1.25rem",
       },
       letterSpacing: {
-        widest2: "0.18em",
+        eyebrow: "0.14em",
       },
       boxShadow: {
-        card: "0 1px 2px rgba(8, 29, 55, 0.05), 0 12px 32px -12px rgba(8, 29, 55, 0.10)",
-        "card-hover":
-          "0 4px 12px rgba(8, 29, 55, 0.07), 0 24px 48px -16px rgba(11, 77, 163, 0.18)",
-        glow: "0 0 0 1px rgba(79, 149, 255, 0.25), 0 24px 64px -16px rgba(11, 77, 163, 0.42)",
+        overlay: "0 18px 44px -12px rgba(8, 26, 43, 0.22)",
+        dialog: "0 32px 80px -16px rgba(8, 26, 43, 0.42)",
       },
     },
   },

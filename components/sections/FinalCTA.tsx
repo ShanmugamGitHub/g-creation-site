@@ -1,107 +1,124 @@
-"use client";
-
 import Image from "next/image";
+import { useId } from "react";
 import { contact } from "@/data/content";
-import { Reveal } from "@/components/ui/Reveal";
-import { useConsultation } from "@/components/layout/ConsultationProvider";
+import { Reveal } from "@/components/motion/Reveal";
+import { Button } from "@/components/ui/Button";
+import { ConsultationTriggerButton } from "@/components/ui/ConsultationTriggerButton";
+import { Container, EditorialGrid } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function FinalCTA() {
-  const { openConsultation } = useConsultation();
+  const headingId = useId();
 
   return (
     <section
       id="contact"
       tabIndex={-1}
-      className="mx-auto max-w-6xl px-6 py-20 md:py-24"
+      data-surface="dark"
+      aria-labelledby={headingId}
+      className="relative overflow-hidden bg-ink py-20 text-white lg:py-28"
     >
-      <Reveal>
-        <div className="relative overflow-hidden rounded-3xl bg-ink-950 px-7 py-12 text-white shadow-glow sm:px-12 sm:py-16">
-          <Image
-            src="/images/cta-waves.jpg"
-            alt=""
-            fill
-            sizes="(max-width: 1200px) 100vw, 1152px"
-            className="object-cover opacity-55"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-950/90 via-ink-950/70 to-ink-950/85"
-          />
+      <Image
+        src="/images/cta-waves.jpg"
+        alt=""
+        fill
+        sizes="100vw"
+        className="object-cover opacity-40"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/90 via-ink/75 to-ink/95 lg:bg-gradient-to-r lg:from-ink/95 lg:via-ink/75 lg:to-ink/95"
+      />
 
-          <div className="relative grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="font-mono text-xs uppercase tracking-widest2 text-brand-400">
-                Start a conversation
-              </p>
-              <h2
-                className="mt-3 font-display font-medium leading-tight [text-wrap:balance]"
-                style={{ fontSize: "clamp(1.85rem, 1.2rem + 2.2vw, 2.85rem)" }}
+      <Container className="relative">
+        <EditorialGrid className="items-center gap-y-10 lg:gap-y-0">
+          <div className="col-span-4 md:col-span-8 lg:col-span-7">
+            <SectionHeading
+              as="h2"
+              align="left"
+              tone="dark"
+              titleId={headingId}
+              eyebrow="Start a conversation"
+              title={contact.heading}
+              description={contact.subheading}
+              descriptionClassName="max-w-[52ch]"
+            />
+
+            <p className="mt-4 max-w-[52ch] border-l-2 border-electric-light/50 pl-3.5 text-sm leading-relaxed text-muted-dark [text-wrap:pretty]">
+              Choose a long-term partnership or a focused short-term project in
+              the consultation brief.
+            </p>
+
+            <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
+              <ConsultationTriggerButton
+                variant="primary"
+                surface="inverted"
+                className="w-full sm:w-auto"
               >
-                {contact.heading}
-              </h2>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-white/80 [text-wrap:pretty]">
-                {contact.subheading}
-              </p>
+                <span>Discuss Your Project</span>
+                <span aria-hidden="true">→</span>
+              </ConsultationTriggerButton>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                <button
-                  type="button"
-                  onClick={() => openConsultation()}
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-ink transition-all hover:-translate-y-0.5 hover:bg-surface-tint"
-                >
-                  <span>Build Your Growth Brief</span>
-                  <span aria-hidden="true">→</span>
-                </button>
-
-                <a
-                  href={contact.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/[0.08] px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
-                >
-                  <span>Message on WhatsApp</span>
-                </a>
-              </div>
+              <Button
+                href={contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="secondary"
+                surface="dark"
+                className="w-full sm:w-auto"
+              >
+                Continue on WhatsApp
+              </Button>
             </div>
+          </div>
 
-            <div className="space-y-4 border-t border-white/15 pt-8 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+          <div className="col-span-4 border-t border-silver/15 pt-8 md:col-span-8 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+            <Reveal className="space-y-5">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-widest2 text-brand-400">
+                <p className="font-mono text-xs font-medium uppercase tracking-eyebrow text-electric-light">
                   Direct Contact
                 </p>
-                <p className="mt-1 font-display text-2xl text-white">
+                <p className="mt-1.5 font-display text-2xl font-medium text-white">
                   {contact.name}
                 </p>
-                <p className="text-xs text-white/70">{contact.role}</p>
+                <p className="mt-0.5 text-sm text-muted-dark">{contact.role}</p>
               </div>
 
-              <div className="space-y-2.5 pt-2">
+              <div className="space-y-3 pt-1">
                 <a
                   href={contact.phoneHref}
-                  className="flex min-h-[48px] items-center justify-between gap-3 rounded-xl border border-white/15 bg-ink-950/60 px-4 py-3 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-brand-400/60 hover:bg-ink-900"
+                  className="flex min-h-[48px] items-center justify-between gap-3 rounded-control border border-silver/45 bg-ink-elevated/80 px-4 py-3 text-sm font-medium text-white transition-colors motion-reduce:transition-none hover:border-electric-light/80 hover:bg-ink-elevated"
                 >
-                  <span className="flex items-center gap-3">
+                  <span className="flex min-w-0 items-center gap-3">
                     <PhoneIcon />
-                    <span className="font-mono">{contact.phone}</span>
+                    <span className="truncate font-mono font-medium">
+                      {contact.phone}
+                    </span>
                   </span>
-                  <span className="text-xs text-brand-400">Call →</span>
+                  <span className="shrink-0 font-mono text-xs font-medium text-electric-light">
+                    Call →
+                  </span>
                 </a>
 
                 <a
                   href={contact.emailHref}
-                  className="flex min-h-[48px] items-center justify-between gap-3 rounded-xl border border-white/15 bg-ink-950/60 px-4 py-3 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-brand-400/60 hover:bg-ink-900"
+                  className="flex min-h-[48px] items-center justify-between gap-3 rounded-control border border-silver/45 bg-ink-elevated/80 px-4 py-3 text-sm font-medium text-white transition-colors motion-reduce:transition-none hover:border-electric-light/80 hover:bg-ink-elevated"
                 >
-                  <span className="flex items-center gap-3 truncate">
+                  <span className="flex min-w-0 items-center gap-3">
                     <MailIcon />
-                    <span className="truncate font-mono">{contact.email}</span>
+                    <span className="truncate font-mono font-medium">
+                      {contact.email}
+                    </span>
                   </span>
-                  <span className="shrink-0 text-xs text-brand-400">Email →</span>
+                  <span className="shrink-0 font-mono text-xs font-medium text-electric-light">
+                    Email →
+                  </span>
                 </a>
               </div>
-            </div>
+            </Reveal>
           </div>
-        </div>
-      </Reveal>
+        </EditorialGrid>
+      </Container>
     </section>
   );
 }
@@ -115,7 +132,7 @@ function PhoneIcon() {
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"
-      className="shrink-0 text-brand-400"
+      className="shrink-0 text-electric-light"
       aria-hidden="true"
     >
       <path
@@ -135,7 +152,7 @@ function MailIcon() {
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"
-      className="shrink-0 text-brand-400"
+      className="shrink-0 text-electric-light"
       aria-hidden="true"
     >
       <rect x="3" y="5" width="18" height="14" rx="2" />

@@ -9,19 +9,19 @@ export const brand = {
 };
 
 export const navigation = [
-  { label: "Framework", href: "#framework" },
+  { label: "Work", href: "#work" },
   { label: "Services", href: "#services" },
-  { label: "Why Us", href: "#why-us" },
-  { label: "Clients", href: "#clients" },
-  { label: "Engagement", href: "#engagement" },
+  { label: "Approach", href: "#approach" },
+  { label: "Studio", href: "#studio" },
+  { label: "Contact", href: "#contact" },
 ] as const;
 
 export const hero = {
   headline: ["Build the Brand.", "Grow your Business."],
   sub: "Full-service digital marketing that helps brands get found, get trusted and turn attention into customers.",
   pills: ["Strategy-led", "Content-first", "Measurable results"],
-  primaryCta: "Start Your Growth Plan",
-  secondaryCta: "Explore Services",
+  primaryCta: "Discuss Your Project",
+  secondaryCta: "Meet Our Clients",
 };
 
 export type FrameworkStep = {
@@ -134,7 +134,7 @@ export const services: Service[] = [
 ];
 
 export type Differentiator = {
-  key: "integrated" | "story" | "strategy" | "reporting" | "reach" | "accountable";
+  key: "integrated" | "strategy" | "accountable";
   title: string;
   description: string;
 };
@@ -142,68 +142,21 @@ export type Differentiator = {
 export const differentiators: Differentiator[] = [
   {
     key: "integrated",
-    title: "Integrated growth",
+    title: "Integrated execution",
     description:
-      "SEO, social, branding, Google Business and video planned together, so every channel supports the next.",
-  },
-  {
-    key: "story",
-    title: "Story-driven content",
-    description:
-      "Clear, engaging content and video that earns attention and builds trust with your audience.",
+      "SEO, social media, branding, Google Business and video are planned as one connected system.",
   },
   {
     key: "strategy",
-    title: "Tailored strategy",
+    title: "Business-focused strategy",
     description:
-      "Plans built around your goals, market and budget, never a one-size-fits-all package.",
-  },
-  {
-    key: "reporting",
-    title: "Transparent reporting",
-    description:
-      "Regular updates on activity and performance, so you always know what is working.",
-  },
-  {
-    key: "reach",
-    title: "Local to global reach",
-    description:
-      "Google Business and SEO that put you in front of nearby customers and wider markets.",
+      "Plans are shaped around your goals, market and budget rather than a fixed template.",
   },
   {
     key: "accountable",
-    title: "Flexible and accountable",
+    title: "Direct accountability",
     description:
-      "Direct access to the founder, with short-term projects or long-term partnerships.",
-  },
-];
-
-export type Outcome = {
-  title: string;
-  detail: string;
-  key: "visibility" | "leads" | "authority" | "performance";
-};
-
-export const outcomes: Outcome[] = [
-  {
-    title: "More visibility",
-    detail: "Across search, maps, and social feeds",
-    key: "visibility",
-  },
-  {
-    title: "More qualified leads",
-    detail: "Turning audience attention into inquiries",
-    key: "leads",
-  },
-  {
-    title: "Stronger brand authority",
-    detail: "Consistent story, design, and leadership voice",
-    key: "authority",
-  },
-  {
-    title: "Measurable performance",
-    detail: "Clear monthly reporting tied to real progress",
-    key: "performance",
+      "Work directly with Gopi across strategy, creative direction and ongoing refinement.",
   },
 ];
 
@@ -272,6 +225,5 @@ export const contact = {
 };
 
 export const footer = {
-  line: "G Creation Digital Marketing Agency · Agency Profile 2026",
-  confidential: "Confidential · Built for clarity, trust, and measurable growth.",
+  line: "G Creation Digital Marketing Agency",
 };
