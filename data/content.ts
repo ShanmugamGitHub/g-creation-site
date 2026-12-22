@@ -24,6 +24,95 @@ export const hero = {
   secondaryCta: "Meet Our Clients",
 };
 
+export type ShowreelChapter = {
+  id: string;
+  index: string;
+  title: string;
+  shortLabel: string;
+  timecode: string;
+  startSec: number;
+  durationSec: number;
+  caption: string;
+  src: string;
+  alt: string;
+  aspect: "16:9" | "9:16" | "3:2";
+  width: number;
+  height: number;
+};
+
+export const showreel = {
+  title: "Studio Craft & Capability Reel",
+  totalDurationSec: 24,
+  totalTimecode: "00:24",
+  posterSrc: "/images/v2/hero-studio-reel.jpg",
+  videoSrc: undefined as string | undefined,
+  pendingNote:
+    "Full sound-mixed agency showreel clip ([M-01]) connects directly here once supplied.",
+};
+
+export const showreelChapters: ShowreelChapter[] = [
+  {
+    id: "brand-systems",
+    index: "01",
+    title: "Brand Systems",
+    shortLabel: "01 Brand Systems",
+    timecode: "00:00",
+    startSec: 0,
+    durationSec: 6,
+    caption: "Studio Craft · Direction & Editing Suite",
+    src: "/images/v2/hero-studio-reel.jpg",
+    alt: "Studio Craft & Production Capability: G Creation creative studio editing suite and brand direction workspace",
+    aspect: "16:9",
+    width: 1344,
+    height: 756,
+  },
+  {
+    id: "social-reels",
+    index: "02",
+    title: "Social Reels",
+    shortLabel: "02 Social Reels",
+    timecode: "00:06",
+    startSec: 6,
+    durationSec: 6,
+    caption: "Studio Craft · Vertical 9:16 Reel Production",
+    src: "/images/v2/service-social-reel.jpg",
+    alt: "Studio Craft & Production Capability: Vertical social reel capture and mobile motion framing",
+    aspect: "9:16",
+    width: 756,
+    height: 1344,
+  },
+  {
+    id: "search-maps",
+    index: "03",
+    title: "Search & Maps",
+    shortLabel: "03 Search & Maps",
+    timecode: "00:12",
+    startSec: 12,
+    durationSec: 6,
+    caption: "Studio Craft · Search Strategy & Local Visibility",
+    src: "/images/v2/service-seo-desk.jpg",
+    alt: "Studio Craft & Production Capability: Search strategy desk and organic ranking analysis workspace",
+    aspect: "3:2",
+    width: 1248,
+    height: 832,
+  },
+  {
+    id: "film-production",
+    index: "04",
+    title: "Film & Production",
+    shortLabel: "04 Film & Production",
+    timecode: "00:18",
+    startSec: 18,
+    durationSec: 6,
+    caption: "Studio Craft · Cinema Rig & Colour-Grading Suite",
+    src: "/images/v2/service-video-production.jpg",
+    alt: "Studio Craft & Production Capability: Cinema camera rig and studio lighting setup",
+    aspect: "16:9",
+    width: 1344,
+    height: 756,
+  },
+];
+
 export type FrameworkStep = {
   key: "discover" | "strategize" | "create" | "launch" | "optimize";
   title: string;
@@ -70,6 +159,15 @@ export const framework: FrameworkStep[] = [
   },
 ];
 
+export type ServiceMedia = {
+  src: string;
+  alt: string;
+  aspect: "16:10" | "9:16" | "4:5" | "16:9";
+  caption: string;
+  width: number;
+  height: number;
+};
+
 export type Service = {
   id: string;
   title: string;
@@ -78,6 +176,7 @@ export type Service = {
   icon: "search" | "share" | "person" | "pin" | "video";
   tags: string[];
   outcome: string;
+  media: ServiceMedia;
 };
 
 export const services: Service[] = [
@@ -90,6 +189,14 @@ export const services: Service[] = [
     icon: "search",
     tags: ["Keyword & competitor research", "On-page optimization", "Ranking & traffic reports"],
     outcome: "Get found by high-intent searchers",
+    media: {
+      src: "/images/v2/service-seo-desk.jpg",
+      alt: "Studio Craft & Production Capability: Search strategy desk and editorial analytics workspace",
+      aspect: "16:10",
+      caption: "Studio Craft · Search Strategy & Editorial Analytics",
+      width: 1248,
+      height: 832,
+    },
   },
   {
     id: "social-media",
@@ -100,6 +207,14 @@ export const services: Service[] = [
     icon: "share",
     tags: ["Content calendars", "Posts & reels", "Community management"],
     outcome: "Build daily attention and audience trust",
+    media: {
+      src: "/images/v2/service-social-reel.jpg",
+      alt: "Studio Craft & Production Capability: Vertical 9:16 social media reel filming setup",
+      aspect: "9:16",
+      caption: "Studio Craft · Vertical 9:16 Reel Production",
+      width: 756,
+      height: 1344,
+    },
   },
   {
     id: "personal-branding",
@@ -110,6 +225,14 @@ export const services: Service[] = [
     icon: "person",
     tags: ["Founder positioning", "Thought leadership", "Credible digital presence"],
     outcome: "Turn leadership voice into authority",
+    media: {
+      src: "/images/v2/service-personal-brand.jpg",
+      alt: "Studio Craft & Production Capability: Executive interview and speaking lighting setup",
+      aspect: "4:5",
+      caption: "Studio Craft · Executive Positioning & Interview Lighting",
+      width: 864,
+      height: 1152,
+    },
   },
   {
     id: "google-business",
@@ -120,6 +243,14 @@ export const services: Service[] = [
     icon: "pin",
     tags: ["Profile setup & optimization", "Review management", "Local search visibility"],
     outcome: "Capture nearby high-intent customers",
+    media: {
+      src: "/images/v2/service-google-business.jpg",
+      alt: "Studio Craft & Production Capability: On-location hospitality and storefront photography shoot",
+      aspect: "16:10",
+      caption: "Studio Craft · On-Location Storefront & Local Capture",
+      width: 1248,
+      height: 832,
+    },
   },
   {
     id: "video-production",
@@ -130,6 +261,14 @@ export const services: Service[] = [
     icon: "video",
     tags: ["Scripting & shooting support", "Reels & promos", "Brand films & editing"],
     outcome: "Tell stories people watch and remember",
+    media: {
+      src: "/images/v2/service-video-production.jpg",
+      alt: "Studio Craft & Production Capability: Cinema camera rig and colour-grading production suite",
+      aspect: "16:9",
+      caption: "Studio Craft · Cinema Rig & Colour-Grading Suite",
+      width: 1344,
+      height: 756,
+    },
   },
 ];
 
@@ -160,17 +299,57 @@ export const differentiators: Differentiator[] = [
   },
 ];
 
+export const studioCraft = {
+  src: "/images/v2/studio-craft-atmosphere.jpg",
+  width: 864,
+  height: 1152,
+  alt: "Behind-the-scenes studio craft and production atmosphere at G Creation",
+  caption: "Studio Craft & Production Environment · G Creation",
+};
+
+export type ClientMedia = {
+  src: string;
+  alt: string;
+  summary: string;
+};
+
 export type Client = {
   name: string;
   category: string;
   sector: "speaking" | "realestate" | "travels" | "holidays";
+  dossierStatus: string;
+  media?: ClientMedia;
 };
 
 export const clients: Client[] = [
-  { name: "Story Carpet", category: "Public speaking", sector: "speaking" },
-  { name: "Green Carpet", category: "Real estate", sector: "realestate" },
-  { name: "SBLT", category: "Tour and travels", sector: "travels" },
-  { name: "Oyg Holidays", category: "Tour and holiday packages", sector: "holidays" },
+  {
+    name: "Story Carpet",
+    category: "Public speaking",
+    sector: "speaking",
+    dossierStatus:
+      "Verified client partner in public speaking. Client campaign media & case summary pending owner [A-01]/[A-02].",
+  },
+  {
+    name: "Green Carpet",
+    category: "Real estate",
+    sector: "realestate",
+    dossierStatus:
+      "Verified client partner in real estate. Client campaign media & case summary pending owner [A-01]/[A-02].",
+  },
+  {
+    name: "SBLT",
+    category: "Tour and travels",
+    sector: "travels",
+    dossierStatus:
+      "Verified client partner in tour and travels. Client campaign media & case summary pending owner [A-01]/[A-02].",
+  },
+  {
+    name: "Oyg Holidays",
+    category: "Tour and holiday packages",
+    sector: "holidays",
+    dossierStatus:
+      "Verified client partner in tour and holiday packages. Client campaign media & case summary pending owner [A-01]/[A-02].",
+  },
 ];
 
 export type EngagementModel = {

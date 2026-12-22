@@ -65,7 +65,7 @@ export function SectionHeading({
             headingSizeClasses[Heading],
             "[text-wrap:balance]",
             eyebrow && "mt-4",
-            isDark ? "text-white" : "text-ink",
+            isDark ? "text-ink-light" : "text-ink",
             titleClassName
           )}
         >
@@ -78,7 +78,7 @@ export function SectionHeading({
           className={cx(
             "type-lead max-w-[60ch] [text-wrap:pretty]",
             !isSplit && "mt-4",
-            isDark ? "text-muted-dark" : "text-muted",
+            isDark ? "text-muted-light" : "text-muted",
             descriptionClassName
           )}
         >

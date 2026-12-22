@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { REVEAL_CONFIG, prefersReducedMotion } from "@/lib/motion";
-
-type RevealState = "idle" | "pending" | "visible";
+import * as m from "motion/react-m";
+import { useSafeReducedMotion } from "@/components/motion/useSafeReducedMotion";
 
 export function Reveal({
   children,
@@ -14,75 +12,25 @@ export function Reveal({
   className?: string;
   delayMs?: 0 | 80 | 160;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<RevealState>("idle");
+  const { shouldReduceMotion } = useSafeReducedMotion();
 
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-
-    let cancelled = false;
-    let observer: IntersectionObserver | null = null;
-
-    queueMicrotask(() => {
-      if (cancelled) return;
-
-      if (prefersReducedMotion()) {
-        setState("visible");
-        return;
-      }
-
-      const rect = node.getBoundingClientRect();
-      if (rect.top < window.innerHeight || rect.bottom <= 0) {
-        setState("visible");
-        return;
-      }
-
-      if (typeof IntersectionObserver === "undefined") {
-        setState("visible");
-        return;
-      }
-
-      setState("pending");
-
-      observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              setState("visible");
-              observer?.disconnect();
-              observer = null;
-              break;
-            }
-          }
-        },
-        {
-          threshold: REVEAL_CONFIG.threshold,
-          rootMargin: REVEAL_CONFIG.rootMargin,
-        }
-      );
-
-      observer.observe(node);
-    });
-
-    return () => {
-      cancelled = true;
-      observer?.disconnect();
-    };
-  }, []);
+  if (shouldReduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
-    <div
-      ref={ref}
+    <m.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{
+        duration: 0.5,
+        ease: [0.22, 1, 0.36, 1],
+        delay: delayMs / 1000,
+      }}
       className={className}
-      data-reveal={state === "idle" ? undefined : state}
-      style={
-        delayMs
-          ? ({ "--reveal-delay": `${delayMs}ms` } as React.CSSProperties)
-          : undefined
-      }
     >
       {children}
-    </div>
+    </m.div>
   );
 }

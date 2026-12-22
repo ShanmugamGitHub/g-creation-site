@@ -4,7 +4,7 @@ import { Container, EditorialGrid } from "@/components/ui/Container";
 
 export function Footer() {
   return (
-    <footer className="border-t border-ink/[0.12] bg-ivory-stone">
+    <footer className="border-t border-ink/[0.12] bg-stone text-ink">
       <Container className="py-12 md:py-16">
         <EditorialGrid className="gap-y-10">
           <div className="col-span-4 md:col-span-8 lg:col-span-5">
@@ -22,7 +22,7 @@ export function Footer() {
           </div>
 
           <div className="col-span-4 md:col-span-4 lg:col-span-3">
-            <p className="font-mono text-xs font-medium uppercase tracking-eyebrow text-ink">
+            <p className="font-sans text-xs font-semibold uppercase tracking-eyebrow text-ink">
               Sections
             </p>
             <ul className="mt-4 flex flex-wrap gap-x-2 gap-y-1 text-sm">
@@ -40,7 +40,7 @@ export function Footer() {
           </div>
 
           <div className="col-span-4 md:col-span-4 lg:col-span-4">
-            <p className="font-mono text-xs font-medium uppercase tracking-eyebrow text-ink">
+            <p className="font-sans text-xs font-semibold uppercase tracking-eyebrow text-ink">
               Direct Contact
             </p>
             <ul className="mt-4 flex flex-wrap items-center gap-x-4 text-sm text-muted">

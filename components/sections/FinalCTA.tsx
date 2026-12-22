@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { useId } from "react";
 import { contact } from "@/data/content";
 import { Reveal } from "@/components/motion/Reveal";
@@ -16,20 +15,8 @@ export function FinalCTA() {
       tabIndex={-1}
       data-surface="dark"
       aria-labelledby={headingId}
-      className="relative overflow-hidden bg-ink py-20 text-white lg:py-28"
+      className="relative overflow-hidden bg-carbon py-20 text-ink-light lg:py-28"
     >
-      <Image
-        src="/images/cta-waves.jpg"
-        alt=""
-        fill
-        sizes="100vw"
-        className="object-cover opacity-40"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/90 via-ink/75 to-ink/95 lg:bg-gradient-to-r lg:from-ink/95 lg:via-ink/75 lg:to-ink/95"
-      />
-
       <Container className="relative">
         <EditorialGrid className="items-center gap-y-10 lg:gap-y-0">
           <div className="col-span-4 md:col-span-8 lg:col-span-7">
@@ -44,7 +31,7 @@ export function FinalCTA() {
               descriptionClassName="max-w-[52ch]"
             />
 
-            <p className="mt-4 max-w-[52ch] border-l-2 border-electric-light/50 pl-3.5 text-sm leading-relaxed text-muted-dark [text-wrap:pretty]">
+            <p className="mt-4 max-w-[52ch] border-l-2 border-brand-tint/60 pl-3.5 text-sm leading-relaxed text-muted-light [text-wrap:pretty]">
               Choose a long-term partnership or a focused short-term project in
               the consultation brief.
             </p>
@@ -72,22 +59,22 @@ export function FinalCTA() {
             </div>
           </div>
 
-          <div className="col-span-4 border-t border-silver/15 pt-8 md:col-span-8 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+          <div className="col-span-4 border-t border-ink-light/[0.14] pt-8 md:col-span-8 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
             <Reveal className="space-y-5">
               <div>
-                <p className="font-mono text-xs font-medium uppercase tracking-eyebrow text-electric-light">
+                <p className="font-sans text-xs font-semibold uppercase tracking-eyebrow text-brand-tint">
                   Direct Contact
                 </p>
-                <p className="mt-1.5 font-display text-2xl font-medium text-white">
+                <p className="mt-1.5 font-display text-2xl font-medium text-ink-light">
                   {contact.name}
                 </p>
-                <p className="mt-0.5 text-sm text-muted-dark">{contact.role}</p>
+                <p className="mt-0.5 text-sm text-muted-light">{contact.role}</p>
               </div>
 
               <div className="space-y-3 pt-1">
                 <a
                   href={contact.phoneHref}
-                  className="flex min-h-[48px] items-center justify-between gap-3 rounded-control border border-silver/45 bg-ink-elevated/80 px-4 py-3 text-sm font-medium text-white transition-colors motion-reduce:transition-none hover:border-electric-light/80 hover:bg-ink-elevated"
+                  className="flex min-h-[48px] items-center justify-between gap-3 rounded-control border border-ink-light/45 bg-carbon-elevated px-4 py-3 text-sm font-medium text-ink-light transition-colors motion-reduce:transition-none hover:border-brand-tint hover:bg-carbon-elevated/90"
                 >
                   <span className="flex min-w-0 items-center gap-3">
                     <PhoneIcon />
@@ -95,14 +82,14 @@ export function FinalCTA() {
                       {contact.phone}
                     </span>
                   </span>
-                  <span className="shrink-0 font-mono text-xs font-medium text-electric-light">
+                  <span className="shrink-0 font-sans text-xs font-semibold text-brand-tint">
                     Call →
                   </span>
                 </a>
 
                 <a
                   href={contact.emailHref}
-                  className="flex min-h-[48px] items-center justify-between gap-3 rounded-control border border-silver/45 bg-ink-elevated/80 px-4 py-3 text-sm font-medium text-white transition-colors motion-reduce:transition-none hover:border-electric-light/80 hover:bg-ink-elevated"
+                  className="flex min-h-[48px] items-center justify-between gap-3 rounded-control border border-ink-light/45 bg-carbon-elevated px-4 py-3 text-sm font-medium text-ink-light transition-colors motion-reduce:transition-none hover:border-brand-tint hover:bg-carbon-elevated/90"
                 >
                   <span className="flex min-w-0 items-center gap-3">
                     <MailIcon />
@@ -110,7 +97,7 @@ export function FinalCTA() {
                       {contact.email}
                     </span>
                   </span>
-                  <span className="shrink-0 font-mono text-xs font-medium text-electric-light">
+                  <span className="shrink-0 font-sans text-xs font-semibold text-brand-tint">
                     Email →
                   </span>
                 </a>
@@ -132,7 +119,7 @@ function PhoneIcon() {
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"
-      className="shrink-0 text-electric-light"
+      className="shrink-0 text-brand-tint"
       aria-hidden="true"
     >
       <path
@@ -152,7 +139,7 @@ function MailIcon() {
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"
-      className="shrink-0 text-electric-light"
+      className="shrink-0 text-brand-tint"
       aria-hidden="true"
     >
       <rect x="3" y="5" width="18" height="14" rx="2" />

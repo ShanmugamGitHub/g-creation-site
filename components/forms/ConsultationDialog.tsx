@@ -67,9 +67,9 @@ export function ConsultationDialog({
       className="consultation-dialog"
       onKeyDown={onDialogKeyDown}
     >
-      <div className="flex shrink-0 items-start justify-between gap-4 border-b border-ink/[0.12] bg-ivory-stone px-6 py-5 sm:px-8">
+      <div className="flex shrink-0 items-start justify-between gap-4 border-b border-ink/[0.12] bg-stone px-6 py-5 sm:px-8">
         <div>
-          <p className="font-mono text-[11px] font-medium uppercase tracking-eyebrow text-brand">
+          <p className="font-sans text-[11px] font-semibold uppercase tracking-eyebrow text-brand">
             Direct Founder Consultation
           </p>
           <h2
@@ -83,7 +83,7 @@ export function ConsultationDialog({
           type="button"
           onClick={onClose}
           aria-label="Close consultation dialog"
-          className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-border-strong bg-white text-ink transition-colors motion-reduce:transition-none hover:bg-ivory-stone"
+          className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-border-strong bg-white text-ink transition-colors motion-reduce:transition-none hover:bg-stone"
         >
           <svg
             width="18"
@@ -102,7 +102,7 @@ export function ConsultationDialog({
       <form
         noValidate
         onSubmit={onSubmit}
-        className="min-h-0 flex-1 space-y-5 overflow-y-auto px-6 py-6 sm:px-8"
+        className="min-h-0 flex-1 space-y-5 overflow-y-auto bg-paper px-6 py-6 sm:px-8"
       >
         <p className="text-sm leading-relaxed text-muted">
           Share a quick overview of your brand and goals. Your brief routes
@@ -247,8 +247,8 @@ export function ConsultationDialog({
                   className={cx(
                     "flex min-h-[48px] cursor-pointer items-start gap-3 rounded-control border px-4 py-3 text-sm transition-colors motion-reduce:transition-none",
                     checked
-                      ? "border-brand bg-ivory-stone text-ink"
-                      : "border-border-strong bg-white text-graphite hover:border-ink/40"
+                      ? "border-brand bg-stone text-ink"
+                      : "border-border-strong bg-white text-ink hover:border-ink/60"
                   )}
                 >
                   <input
@@ -261,7 +261,7 @@ export function ConsultationDialog({
                   />
                   <span className="flex flex-col">
                     <span className="font-medium">{model.title}</span>
-                    <span className="mt-0.5 font-mono text-[11px] font-medium uppercase tracking-eyebrow text-muted">
+                    <span className="mt-0.5 font-sans text-[11px] font-semibold uppercase tracking-eyebrow text-muted">
                       {model.badge}
                     </span>
                   </span>
@@ -314,7 +314,7 @@ export function ConsultationDialog({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-control border border-border-strong bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-colors motion-reduce:transition-none hover:bg-ivory-stone"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-control border border-border-strong bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-colors motion-reduce:transition-none hover:bg-stone"
             >
               Continue on WhatsApp
             </a>
@@ -323,7 +323,7 @@ export function ConsultationDialog({
           <button
             type="button"
             onClick={onCopyBrief}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-control px-3.5 py-2 text-xs font-semibold text-muted transition-colors motion-reduce:transition-none hover:bg-ivory-stone hover:text-ink"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-control px-3.5 py-2 text-xs font-semibold text-muted transition-colors motion-reduce:transition-none hover:bg-stone hover:text-ink"
           >
             {copied ? "Copied Brief" : "Copy Brief"}
           </button>

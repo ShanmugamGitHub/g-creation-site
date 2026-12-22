@@ -213,13 +213,10 @@ export function SiteHeader() {
   return (
     <header
       ref={headerRef}
-      data-surface={!isScrolled ? "dark" : undefined}
       className={cx(
-        "site-header border-b motion-reduce:transition-none",
+        "site-header border-b border-ink/[0.12] bg-paper/[0.92] text-ink backdrop-blur-md motion-reduce:transition-none",
         isWide && "is-wide",
-        isScrolled
-          ? "is-scrolled border-silver bg-ivory-paper/95 text-ink shadow-sm backdrop-blur-md"
-          : "border-silver/15 bg-ink text-white"
+        isScrolled && "is-scrolled bg-paper/95 shadow-sm"
       )}
     >
       <Container>
@@ -237,10 +234,7 @@ export function SiteHeader() {
               alt=""
               width={116}
               height={52}
-              className={cx(
-                "h-8 w-auto transition-[filter] duration-200 motion-reduce:transition-none md:h-9",
-                !isScrolled && "brightness-0 invert"
-              )}
+              className="h-8 w-auto md:h-9"
               priority
             />
           </a>
@@ -248,12 +242,7 @@ export function SiteHeader() {
           <nav className="site-nav flex items-center gap-3" aria-label="Primary">
             <button
               ref={menuButtonRef}
-              className={cx(
-                "menu-button inline-flex min-h-[44px] min-w-[44px] items-center gap-2 rounded-control border px-3.5 py-2 text-sm font-semibold transition-colors motion-reduce:transition-none",
-                isScrolled
-                  ? "border-border-strong bg-transparent text-ink hover:bg-ink/[0.05]"
-                  : "border-silver/40 bg-white/[0.04] text-white hover:bg-white/[0.12]"
-              )}
+              className="menu-button inline-flex min-h-[44px] min-w-[44px] items-center gap-2 rounded-control border border-border-strong bg-transparent px-3.5 py-2 text-sm font-semibold text-ink transition-colors motion-reduce:transition-none hover:bg-ink/[0.05]"
               type="button"
               popoverTarget={supportsPopover ? "site-menu" : undefined}
               popoverTargetAction={supportsPopover ? "toggle" : undefined}
@@ -288,11 +277,8 @@ export function SiteHeader() {
               ref={menuRef}
               id="site-menu"
               className={cx(
-                "site-menu site-nav-links gap-1 rounded-2xl border p-3 shadow-overlay",
-                !isWide && !supportsPopover && (fallbackOpen ? "is-fallback-open flex flex-col" : "hidden"),
-                isScrolled
-                  ? "border-silver bg-ivory-paper text-ink"
-                  : "border-silver/20 bg-ink-elevated text-white"
+                "site-menu site-nav-links gap-1 rounded-2xl border border-ink/[0.15] bg-paper p-3 text-ink shadow-overlay",
+                !isWide && !supportsPopover && (fallbackOpen ? "is-fallback-open flex flex-col" : "hidden")
               )}
             >
               {navigation.map((item) => {
@@ -305,13 +291,9 @@ export function SiteHeader() {
                       aria-current={isCurrent ? "location" : undefined}
                       className={cx(
                         "site-nav-link inline-flex min-h-[44px] w-full items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors motion-reduce:transition-none",
-                        isScrolled
-                          ? isCurrent
-                            ? "text-brand"
-                            : "text-muted hover:text-ink"
-                          : isCurrent
-                            ? "text-white"
-                            : "text-muted-dark hover:text-white"
+                        isCurrent
+                          ? "font-semibold text-brand"
+                          : "text-muted hover:text-ink"
                       )}
                     >
                       {item.label}
@@ -323,7 +305,7 @@ export function SiteHeader() {
                 <Button
                   type="button"
                   variant="primary"
-                  surface={isScrolled ? "light" : "dark"}
+                  surface="light"
                   size="compact"
                   onClick={() => {
                     openConsultation();

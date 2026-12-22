@@ -31,26 +31,26 @@ export type ButtonProps = ButtonAsButtonProps | ButtonAsLinkProps;
 const variantStyles: Record<ButtonVariant, Record<ButtonSurface, string>> = {
   primary: {
     light: "bg-brand text-white hover:bg-brand-hover",
-    dark: "bg-electric text-white hover:bg-[#1F5EDB]",
-    inverted: "bg-white text-ink hover:bg-ivory-stone",
+    dark: "border border-brand-tint/60 bg-brand text-white hover:bg-brand-hover",
+    inverted: "bg-ink-light text-ink hover:bg-stone",
   },
   secondary: {
     light: "border border-border-strong bg-transparent text-ink hover:bg-ink/[0.05]",
-    dark: "border border-silver/45 bg-white/[0.04] text-white hover:bg-white/[0.12]",
-    inverted: "border border-silver/45 bg-white/[0.04] text-white hover:bg-white/[0.12]",
+    dark: "border border-ink-light/45 bg-carbon-elevated/60 text-ink-light hover:border-ink-light/70 hover:bg-carbon-elevated",
+    inverted: "border border-ink-light/45 bg-carbon-elevated/60 text-ink-light hover:border-ink-light/70 hover:bg-carbon-elevated",
   },
   link: {
     light:
       "bg-transparent text-brand underline decoration-1 underline-offset-4 hover:decoration-2",
     dark:
-      "bg-transparent text-electric-light underline decoration-1 underline-offset-4 hover:decoration-2",
+      "bg-transparent text-brand-tint underline decoration-1 underline-offset-4 hover:decoration-2",
     inverted:
-      "bg-transparent text-electric-light underline decoration-1 underline-offset-4 hover:decoration-2",
+      "bg-transparent text-brand-tint underline decoration-1 underline-offset-4 hover:decoration-2",
   },
   icon: {
     light: "border border-border-strong bg-transparent text-ink hover:bg-ink/[0.05]",
-    dark: "border border-silver/40 bg-transparent text-white hover:bg-white/[0.12]",
-    inverted: "border border-silver/40 bg-transparent text-white hover:bg-white/[0.12]",
+    dark: "border border-ink-light/45 bg-transparent text-ink-light hover:border-ink-light/70 hover:bg-carbon-elevated",
+    inverted: "border border-ink-light/45 bg-transparent text-ink-light hover:border-ink-light/70 hover:bg-carbon-elevated",
   },
 };
 
@@ -69,8 +69,8 @@ function getButtonClasses({
 }) {
   const focusRing =
     surface === "light"
-      ? "focus-visible:outline-electric"
-      : "focus-visible:outline-electric-light";
+      ? "focus-visible:outline-brand"
+      : "focus-visible:outline-brand-tint";
 
   const sizeClass =
     variant === "icon"

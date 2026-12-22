@@ -1,11 +1,25 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Manrope, JetBrains_Mono } from "next/font/google";
+import {
+  Instrument_Serif,
+  JetBrains_Mono,
+  Manrope,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-display",
   weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -56,10 +70,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-ivory font-sans text-base text-graphite antialiased selection:bg-brand/15 selection:text-ink">
-        {children}
+      <body className="bg-paper font-sans text-base text-ink antialiased selection:bg-brand/15 selection:text-ink">
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

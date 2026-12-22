@@ -14,8 +14,8 @@ export function Eyebrow({
   return (
     <span
       className={cx(
-        "inline-flex items-center gap-2.5 font-mono text-xs font-medium uppercase leading-[1.4] tracking-eyebrow",
-        tone === "brand" ? "text-brand" : "text-electric-light",
+        "inline-flex items-center gap-2.5 font-sans text-xs font-semibold uppercase leading-[1.4] tracking-eyebrow",
+        tone === "brand" ? "text-brand" : "text-brand-tint",
         className
       )}
     >
@@ -24,7 +24,7 @@ export function Eyebrow({
           aria-hidden="true"
           className={cx(
             "inline-block h-[2px] w-5 shrink-0 rounded-full",
-            tone === "brand" ? "bg-brand" : "bg-electric-light"
+            tone === "brand" ? "bg-brand" : "bg-brand-tint"
           )}
         />
       )}
